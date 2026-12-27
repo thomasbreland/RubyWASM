@@ -33,7 +33,7 @@ jobs:
           brew tap kateinoigakukun/wasi-vfs https://github.com/kateinoigakukun/wasi-vfs.git
           brew install kateinoigakukun/wasi-vfs/wasi-vfs
           echo "/home/linuxbrew/.linuxbrew/bin" >> $GITHUB_PATH
-          
+
       - name: Check for wasi-vfs
         run: |
           if command -v wasi-vfs &> /dev/null; then
@@ -61,7 +61,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version-file: .nvmrc
 
       - name: Install Yarn Dependencies
         run: yarn --cwd ./pwa/ install
