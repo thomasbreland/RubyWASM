@@ -4,6 +4,9 @@ import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  // Set GH_PAGES_BASE_URL=/RubyWASM/ (see .github/workflows/pages.yml) when
+  // building for a GitHub Pages project site; defaults to "/" for local dev.
+  base: process.env.GH_PAGES_BASE_URL || "/",
   server: {
     headers: {
       "Cross-Origin-Opener-Policy": "same-origin",

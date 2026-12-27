@@ -1,3 +1,9 @@
+// Vite injects the configured base URL here (see `base` in vite.config.js):
+// "/" in local dev, e.g. "/RubyWASM/" for the GitHub Pages build. Using it
+// for both the worker URL and its scope keeps the whole app working when it
+// is served from a subpath instead of the site root.
+const BASE = import.meta.env.BASE_URL;
+
 async function registerServiceWorker() {
   const oldRegistrations = await navigator.serviceWorker.getRegistrations();
   for (const registration of oldRegistrations) {
@@ -8,11 +14,11 @@ async function registerServiceWorker() {
 
   const workerUrl =
     import.meta.env.MODE === "production"
-      ? "/rails.sw.js"
+      ? `${BASE}rails.sw.js`
       : "/dev-sw.js?dev-sw";
 
   await navigator.serviceWorker.register(workerUrl, {
-    scope: "/",
+    scope: BASE,
     type: "module",
   });
 }
@@ -70,7 +76,7 @@ async function init() {
   launchButton.disabled = false;
   launchButton.addEventListener("click", async function () {
     // Open in a new window
-    window.open("/", "_blank");
+    window.open(BASE, "_blank");
   });
 
   const rebootButton = document.getElementById("reboot-button");

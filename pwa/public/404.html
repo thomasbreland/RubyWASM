@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Launching Rails on Wasm…</title>
+    <script>
+      // GitHub Pages serves this file for any path it doesn't have a static
+      // file for, including deep links to Rails routes (e.g. /RubyWASM/products/1)
+      // visited before the service worker is active. Redirect to the app
+      // shell (boot.html) so the service worker can boot Rails for the
+      // originally requested URL. The app directory is derived from the
+      // current pathname (the last path segment is the missing file), so
+      // this works at the site root and at any subpath, from any depth.
+      var dir = location.pathname.replace(/\/[^/]*$/, "/");
+      location.replace(location.origin + dir + "boot.html");
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Launching Rails on Wasm…</h1>
+      <p>If you are not redirected, <a href="boot.html">click here</a>.</p>
+    </main>
+  </body>
+</html>
