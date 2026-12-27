@@ -23,15 +23,35 @@ jobs:
     # if: ${{ github.event.workflow_run.head_branch == 'master' && github.event.workflow_run.conclusion == 'success' }}  # Ensures success of CI run and restricts to master branch
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
       - name: Install packages
         run: sudo apt-get update && sudo apt-get install --no-install-recommends -y build-essential
 
+      - name: Get runner image version
+        id: image
+        run: echo "version=$ImageVersion" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Homebrew packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/linuxbrew/.linuxbrew/Cellar
+            /home/linuxbrew/.linuxbrew/var/homebrew
+            /home/linuxbrew/.linuxbrew/Homebrew/Library/Taps
+            /home/linuxbrew/.linuxbrew/bin
+          key: ${{ runner.os }}-${{ steps.image.outputs.version }}-brew-wasi-vfs
+
+      # `brew link` to ensure symlinks are set up even when restored from cache
       - name: Install wasi-vfs
         run: |
           eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-          which brew
-          brew tap kateinoigakukun/wasi-vfs https://github.com/kateinoigakukun/wasi-vfs.git
-          brew install kateinoigakukun/wasi-vfs/wasi-vfs
+          if ! command -v wasi-vfs &> /dev/null; then
+            brew tap kateinoigakukun/wasi-vfs https://github.com/kateinoigakukun/wasi-vfs.git
+            brew install kateinoigakukun/wasi-vfs/wasi-vfs
+          fi
+          brew link wasi-vfs 2>/dev/null || true
           echo "/home/linuxbrew/.linuxbrew/bin" >> $GITHUB_PATH
 
       - name: Check for wasi-vfs
@@ -42,9 +62,6 @@ jobs:
           else
               exit 1
           fi
-
-      - name: Checkout Code
-        uses: actions/checkout@v7
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -75,7 +92,7 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: './pwa/dist'
+          path: ./pwa/dist
 
   deploy:
     needs: wasmify
