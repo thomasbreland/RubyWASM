@@ -46,3 +46,11 @@ dist/
 
 # Ignore node_modules
 **/node_modules/
+
+# Ignore the compiled WebAssembly modules
+*.wasm
+
+# Ignore ruby.wasm build artifacts
+build/
+rubies/
+dist/
