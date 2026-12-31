@@ -5,6 +5,7 @@ Example of [wasmify-rails](https://github.com/palkan/wasmify-rails) using the [G
 ## Issues encountered and resolved
 
 - Some build output relies on hardcoded paths. If you move the repo, just delete the build folder and rebuild.
+- [wasi-vfs](https://github.com/kateinoigakukun/wasi-vfs) may need to be installed and upgraded at various points, which the wasmify-rails documentation does not seem to highlight much
 - Had to exclude gem "image_processing", "~> 1.2" from wasm group
 - bigdecimal kept being included even though ignored, so downgraded Ruby versions to 3.3.6 from 3.4.2 and that seems to have resolve it; may revisit this later to ensure it was the actual cause (see link below)
 - Had to add COOP and COEP headers in service worker because GitHub Pages does not have them
